@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "VAT Buddy",
+    "description": "Navnet på utvidelsen"
+  },
+  "appDescription": {
+    "message": "Legger til konfigurerbar MVA-visning på priser på hvitelistede sider",
+    "description": "Beskrivelse av utvidelsen"
+  }
+}

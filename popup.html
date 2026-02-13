@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                width: 320px;
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    sans-serif;
+                background: #f7f8fa;
+                color: #1a1a2e;
+            }
+
+            .header {
+                background: linear-gradient(135deg, #2d8a4e, #1a6b35);
+                color: white;
+                padding: 14px 16px;
+            }
+
+            .header h1 {
+                font-size: 15px;
+                font-weight: 700;
+                margin-bottom: 2px;
+            }
+
+            .header p {
+                font-size: 11px;
+                opacity: 0.85;
+            }
+
+            .status-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 16px;
+                background: #fff;
+                border-bottom: 1px solid #e8e8e8;
+            }
+
+            .status-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                display: inline-block;
+                margin-right: 6px;
+            }
+
+            .status-dot.active {
+                background: #2d8a4e;
+            }
+            .status-dot.inactive {
+                background: #cc3333;
+            }
+
+            .status-text {
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+            }
+
+            .toggle-btn {
+                background: none;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                padding: 4px 10px;
+                font-size: 11px;
+                cursor: pointer;
+                color: #555;
+            }
+
+            .toggle-btn:hover {
+                background: #f0f0f0;
+            }
+
+            .settings-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 16px;
+                background: #fff;
+                border-bottom: 1px solid #e8e8e8;
+            }
+
+            .settings-row label {
+                font-size: 12px;
+                font-weight: 600;
+                color: #666;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                white-space: nowrap;
+            }
+
+            .settings-row .input-group {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                flex: 1;
+            }
+
+            .vat-input {
+                width: 56px;
+                padding: 4px 6px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 13px;
+                font-weight: 600;
+                text-align: right;
+                outline: none;
+                color: #333;
+            }
+
+            .vat-input:focus {
+                border-color: #4a8c6a;
+            }
+
+            .vat-suffix {
+                font-size: 12px;
+                color: #888;
+            }
+
+            .lang-select {
+                flex: 1;
+                padding: 4px 6px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 12px;
+                outline: none;
+                color: #333;
+                background: #fff;
+            }
+
+            .lang-select:focus {
+                border-color: #4a8c6a;
+            }
+
+            .position-section {
+                padding: 10px 16px;
+                background: #fff;
+                border-bottom: 1px solid #e8e8e8;
+            }
+
+            .position-picker {
+                display: flex;
+                gap: 6px;
+                margin-top: 6px;
+            }
+
+            .pos-btn {
+                flex: 1;
+                background: #f0f0f0;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 5px 4px;
+                font-size: 10px;
+                font-weight: 500;
+                cursor: pointer;
+                color: #666;
+                text-align: center;
+                transition: all 0.15s ease;
+            }
+
+            .pos-btn:hover {
+                background: #e8e8e8;
+                color: #333;
+            }
+
+            .pos-btn.active {
+                background: #4a8c6a;
+                color: white;
+                border-color: #3d7a5b;
+                font-weight: 600;
+            }
+
+            .section {
+                padding: 12px 16px;
+            }
+
+            .section-title {
+                font-size: 12px;
+                font-weight: 600;
+                color: #666;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-bottom: 8px;
+            }
+
+            .whitelist {
+                list-style: none;
+                max-height: 160px;
+                overflow-y: auto;
+            }
+
+            .whitelist li {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 6px 8px;
+                background: #fff;
+                border: 1px solid #e8e8e8;
+                border-radius: 4px;
+                margin-bottom: 4px;
+                font-size: 13px;
+            }
+
+            .whitelist li .domain {
+                font-weight: 500;
+            }
+
+            .remove-btn {
+                background: none;
+                border: none;
+                color: #cc3333;
+                cursor: pointer;
+                font-size: 16px;
+                line-height: 1;
+                padding: 0 4px;
+            }
+
+            .remove-btn:hover {
+                color: #ff0000;
+            }
+
+            .add-form {
+                display: flex;
+                gap: 6px;
+                margin-top: 8px;
+            }
+
+            .add-form input {
+                flex: 1;
+                padding: 6px 8px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 12px;
+                outline: none;
+            }
+
+            .add-form input:focus {
+                border-color: #2d8a4e;
+            }
+
+            .add-btn {
+                background: #2d8a4e;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 6px 12px;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .add-btn:hover {
+                background: #1f7d3e;
+            }
+
+            .empty-msg {
+                font-size: 12px;
+                color: #999;
+                text-align: center;
+                padding: 12px;
+            }
+
+            .footer {
+                padding: 8px 16px;
+                border-top: 1px solid #e8e8e8;
+                text-align: center;
+            }
+
+            .rescan-btn {
+                background: none;
+                border: 1px solid #2d8a4e;
+                color: #2d8a4e;
+                border-radius: 4px;
+                padding: 5px 14px;
+                font-size: 11px;
+                font-weight: 600;
+                cursor: pointer;
+                width: 100%;
+            }
+
+            .rescan-btn:hover {
+                background: #f0faf3;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1 data-i18n="header_title">VAT Buddy</h1>
+            <p data-i18n="header_subtitle">Shows prices incl. VAT</p>
+        </div>
+
+        <div class="status-bar">
+            <span class="status-text">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText" data-i18n="status_checking"
+                    >Checking...</span
+                >
+            </span>
+            <button class="toggle-btn" id="toggleBtn" data-i18n="toggle_btn">
+                Hide/Show
+            </button>
+        </div>
+
+        <div class="settings-row">
+            <label data-i18n="language_label">Language</label>
+            <select class="lang-select" id="langSelect">
+                <option value="en">English</option>
+                <option value="nb">Norsk</option>
+            </select>
+        </div>
+
+        <div class="settings-row">
+            <label data-i18n="vat_rate_label">VAT rate</label>
+            <div class="input-group">
+                <input
+                    type="number"
+                    class="vat-input"
+                    id="vatInput"
+                    value="25"
+                    min="0"
+                    max="100"
+                    step="1"
+                />
+                <span class="vat-suffix">%</span>
+            </div>
+        </div>
+
+        <div class="position-section">
+            <div class="section-title" data-i18n="position_label">Position</div>
+            <div class="position-picker">
+                <button class="pos-btn" data-pos="above" data-i18n="pos_above">
+                    Above
+                </button>
+                <button
+                    class="pos-btn active"
+                    data-pos="below"
+                    data-i18n="pos_below"
+                >
+                    Below
+                </button>
+                <button class="pos-btn" data-pos="left" data-i18n="pos_left">
+                    Left
+                </button>
+                <button class="pos-btn" data-pos="right" data-i18n="pos_right">
+                    Right
+                </button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" data-i18n="whitelist_label">
+                Whitelist (domains)
+            </div>
+            <ul class="whitelist" id="whitelist"></ul>
+            <div class="add-form">
+                <input
+                    type="text"
+                    id="domainInput"
+                    data-i18n-placeholder="whitelist_placeholder"
+                    placeholder="e.g. your-website.org"
+                />
+                <button class="add-btn" id="addBtn" data-i18n="whitelist_add">
+                    Add
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="rescan-btn" id="rescanBtn" data-i18n="rescan_btn">
+                Rescan page
+            </button>
+        </div>
+
+        <script src="i18n.js"></script>
+        <script src="popup.js"></script>
+    </body>
+</html>
